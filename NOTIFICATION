@@ -1,0 +1,62 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.net.URI;
+
+public class Main {
+
+    public static void main(String[] args) {
+        // Step 1: Create notification frame
+        JFrame frame = new JFrame();
+        frame.setUndecorated(true); // No window borders
+        frame.setAlwaysOnTop(true);
+        frame.setSize(300, 100);
+
+        // Step 2: Position at bottom-right of screen
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        int x = screenSize.width - frame.getWidth() - 10;
+        int y = screenSize.height - frame.getHeight() - 50;
+        frame.setLocation(x, y);
+
+        // Step 3: Create panel for content
+        JPanel panel = new JPanel();
+        panel.setBackground(new Color(60, 63, 65)); // Dark background
+        panel.setLayout(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+
+        // Step 4: Add title and message
+        JLabel title = new JLabel("Demo Notification");
+        title.setForeground(Color.WHITE);
+        title.setFont(new Font("Arial", Font.BOLD, 14));
+        JLabel message = new JLabel("<html>Click here for demo!</html>");
+        message.setForeground(Color.WHITE);
+
+        panel.add(title, BorderLayout.NORTH);
+        panel.add(message, BorderLayout.CENTER);
+
+        // Optional icon
+        ImageIcon icon = new ImageIcon("icon.png"); // replace with your icon path
+        JLabel iconLabel = new JLabel(icon);
+        panel.add(iconLabel, BorderLayout.WEST);
+
+        // Step 5: Add click event
+        panel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                try {
+                    Desktop.getDesktop().browse(new URI("https://youtube.com")); // Replace with demo URL
+                    frame.dispose(); // Close notification
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+            }
+        });
+
+        frame.add(panel);
+        frame.setVisible(true);
+
+        // Step 6: Auto-close after 10 seconds
+        new Timer(10000, e -> frame.dispose()).start();
+    }
+}
