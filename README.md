@@ -6,6 +6,8 @@ A small Swing application that displays a timed study reminder in the corner of 
 Dismiss the message manually or let it close after ten seconds. It runs offline.
 In a headless environment the message prints to the console.
 
+![Swing reminder with a custom study message and a Dismiss button](docs/reminder.png)
+
 ## Run with JDK 21
 
 ```sh
@@ -16,7 +18,7 @@ java -cp out Main "Review your Spring Boot notes"
 ```
 
 The UI runs on the Swing event dispatch thread. A one-shot timer disposes of the dialog.
-The tests cover the default and custom messages. To check the window placement and timer, run it on a desktop.
+The tests cover the default and custom messages. A [window test](test/WindowCheck.java) opens the dialog on a virtual display and checks that it closes automatically.
 
 ### Console output on a headless machine
 
