@@ -1,98 +1,31 @@
-=====================================================
-               JAVA NOTIFICATION WINDOW
-=====================================================
+# Java desktop reminder
 
-A simple desktop application built using Java Swing that
-displays a custom notification popup window on the screen.
-This project is useful for beginners learning Java, Swing,
-and basic UI development.
+[![Build and tests](https://github.com/Naveenmengani/java-desktop-notification/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Naveenmengani/java-desktop-notification/actions/workflows/checks.yml)
 
------------------------------------------------------
-1. FEATURES
------------------------------------------------------
+A small Swing application that displays a timed study reminder in the corner of the desktop.
+Dismiss the message manually or let it close after ten seconds. It runs offline.
+In a headless environment the message prints to the console.
 
-• Displays a pop-up notification window on screen  
-• Custom message + title  
-• Auto-close after a delay OR manual close  
-• Lightweight and beginner-friendly  
-• Uses only core Java (no external libraries)  
+## Run with JDK 21
 
------------------------------------------------------
-2. PROJECT PURPOSE
------------------------------------------------------
+```sh
+mkdir -p out
+javac -d out src/Main.java test/Checks.java
+java -ea -cp out Checks
+java -cp out Main "Review your Spring Boot notes"
+```
 
-This project helps beginners understand:
-• Java Swing components  
-• Creating small windows (JFrame, JDialog)  
-• Timers for auto-close  
-• Event handling (buttons, close actions)  
-• Basic layout management  
+The UI runs on the Swing event dispatch thread. A one-shot timer disposes of the dialog.
+The tests cover the default and custom messages. To check the window placement and timer, run it on a desktop.
 
------------------------------------------------------
-3. PROJECT STRUCTURE
------------------------------------------------------
+### Console output on a headless machine
 
-JavaNotification/
- ├── src/
- │     └── Notification.java
- ├── README.txt
- └── (additional files if needed)
+```text
+Review your Spring Boot notes
+```
 
------------------------------------------------------
-4. HOW TO RUN
------------------------------------------------------
+Built as a Java learning project with AI assistance.
 
-1. Open the project in any Java IDE:
-   - IntelliJ IDEA
-   - Eclipse
-   - NetBeans
+## Verified builds
 
-2. Make sure JDK 8 or above is installed.
-
-3. Run the main class:
-   Notification.java
-
-4. The notification window will appear on screen.
-
------------------------------------------------------
-5. SAMPLE CODE USED
------------------------------------------------------
-
-The core logic includes:
-
-• Creating a popup window using JFrame or JDialog  
-• Setting message text  
-• Timer to auto-close after a few seconds  
-• Animation or fade-in (optional)  
-
------------------------------------------------------
-6. TECHNOLOGIES USED
------------------------------------------------------
-
-• Java SE  
-• Java Swing  
-• Timer (javax.swing.Timer)
-
------------------------------------------------------
-7. POSSIBLE IMPROVEMENTS
------------------------------------------------------
-
-• Add sound notification  
-• Add fade-in / fade-out animation  
-• Allow custom icons  
-• Allow notification queue (multiple notifications)  
-• Add system tray integration  
-
------------------------------------------------------
-8. AUTHOR
------------------------------------------------------
-
-• Developer: Naveen  
-• Beginner-friendly Java desktop project  
-• Created with help from ChatGPT
-
------------------------------------------------------
-9. LICENSE
------------------------------------------------------
-
-This project is free to use, modify, and share.
+GitHub Actions compiles the application and runs the [checks](test/Checks.java). Run the extracted JAR with `java -jar study-reminder.jar` on Java 21. Open the [latest successful main run](https://github.com/Naveenmengani/java-desktop-notification/actions/workflows/checks.yml?query=branch%3Amain+is%3Asuccess) while signed in to GitHub. Build downloads expire after seven days.

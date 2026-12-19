@@ -1,0 +1,9 @@
+.idea/
+*.iml
+*.class
+out/
+build/
+.DS_Store
+tests-out/
+study-reminder.jar
+reminder.png
